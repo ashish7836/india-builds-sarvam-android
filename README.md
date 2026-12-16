@@ -45,3 +45,9 @@ screen and sheet to a bitmap).
 
 The APK is debug-signed — sideload it, and uninstall any earlier build first. No permissions; the
 app never touches the network. Icons: Tabler (MIT).
+
+## Install the app
+
+`apk/IndiaBuilds-Atlas-v8.apk` (Android 7.0+, 855 KB) is the signed build in this repo. It is signed
+with a debug key, so sideload it and uninstall any earlier build first. The same file is attached to
+the latest release.
