@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.indiabuilds.atlas'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.indiabuilds.atlas"
+        minSdk 24
+        targetSdk 34
+        versionCode 7
+        versionName "7.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    buildFeatures {
+        buildConfig true
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all { t ->
+                t.maxHeapSize = "700m"
+                // Robolectric fetches one large android-all jar on the first run. Behind a
+                // proxy add: t.systemProperty "https.proxyHost", "<host>" and "https.proxyPort".
+            }
+        }
+    }
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.12.2"
+}
