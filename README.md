@@ -38,15 +38,31 @@ touches the network.
 
 ## Install
 
-The signed build is in this repo at [`apk/IndiaBuilds-Atlas-v8.apk`](apk/IndiaBuilds-Atlas-v8.apk)
-and attached to the [latest release](../../releases/latest).
+The current build is [`apk/IndiaBuilds-Atlas-v8.apk`](apk/IndiaBuilds-Atlas-v8.apk), also attached to
+the [latest release](../../releases/latest).
 
 1. Copy the APK to the phone and tap it.
 2. Allow "install unknown apps" for your file manager or browser if prompted.
-3. If an earlier build is installed, uninstall it first — this APK uses a debug signing key, and a
-   different key cannot update over an existing install.
+3. If an earlier build is installed, uninstall it first — every APK here uses a debug signing key,
+   and a different key cannot update over an existing install.
 
 No permissions are requested; the app works offline from first launch.
+
+### APK archive
+
+Earlier builds are kept in [`apk/archive/`](apk/archive) so each stage of the design can be
+installed and compared. They all share the same package name (`com.indiabuilds.atlas`), so only one
+can be installed at a time.
+
+| File | Version | What it is |
+|---|---|---|
+| `IndiaBuilds-Atlas-v8.apk` | 8.0 (code 8) | Current. Dashboard-first, sections with a map jump, 5-second splash, opaque surfaces |
+| `archive/IndiaBuilds-Atlas-7.0.apk` | 7.0 (code 7) | Scrolling dashboard header, section drill-downs, app-icon mark |
+| `archive/IndiaBuilds-Atlas-4.0-merged-data.apk` | 4.0 (code 4) | First build on the merged 824-project dataset |
+| `archive/IndiaBuilds-Atlas-1.3.0-first-build.apk` | 1.3.0 (code 1) | First port: design-file data (152 projects), single-screen map |
+
+All four are debug-signed with the same key, so upgrading from one to another works without an
+uninstall — only a rebuild with a different key needs the old copy removed first.
 
 ---
 
